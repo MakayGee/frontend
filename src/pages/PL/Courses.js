@@ -1,0 +1,15 @@
+import React, { useEffect, useState } from "react";
+import api, { authHeaders } from "../../api/api";
+
+export default function PLCourses() {
+  const [courses, setCourses] = useState([]);
+  useEffect(() => {
+    api.get("/pl/courses", { headers: authHeaders() }).then(r => setCourses(r.data)).catch(()=>{});
+  }, []);
+  return (
+    <div className="page">
+      <h2>PL — Courses</h2>
+      <ul>{courses.map(c => <li key={c.id}>{c.course_name}</li>)}</ul>
+    </div>
+  );
+}

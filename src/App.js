@@ -1,25 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+import RoutesMain from "./routes";
+import Navbar from "./components/Navbar";
 
-function App() {
+export default function App() {
+  const [user, setUser] = useState(() => {
+    const raw = localStorage.getItem("user");
+    return raw ? JSON.parse(raw) : null;
+  });
+
+  useEffect(() => {
+    // keep user in sync if stored differently
+    const raw = localStorage.getItem("user");
+    if (raw && !user) setUser(JSON.parse(raw));
+  }, [user]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setUser(null);
+    window.location.href = "/login";
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar user={user} onLogout={handleLogout} />
+      <div className="container">
+        <RoutesMain setUser={setUser} user={user} />
+      </div>
+    </Router>
   );
 }
-
-export default App;

@@ -1,0 +1,15 @@
+body { font-family: Arial, Helvetica, sans-serif; background:#f2f5f9; margin:0; }
+.container { padding:20px; max-width:1100px; margin: 0 auto; }
+.nav { background:#1b2b4a; color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; }
+.nav a { color:#fff; margin-left:12px; text-decoration:none; }
+.brand { font-weight:700; font-size:18px; color:#fff }
+.user { margin-right:12px; color:#fff; }
+.btn-logout { background:#ff4d4f; color:white; border:none; padding:6px 10px; margin-left:12px; cursor:pointer; }
+.page { background:#fff; padding:20px; margin-top:20px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+.grid { display:flex; gap:12px; flex-wrap:wrap; }
+.card { background:#0a1931; color:#fff; padding:18px; border-radius:6px; text-decoration:none; display:inline-block; min-width:140px; text-align:center; }
+.auth-form input, .auth-form select, .auth-form textarea { display:block; width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:4px; }
+.report-form input, .report-form textarea { display:block; width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:4px; }
+.report-card { background:#f8fafc; padding:12px; border-radius:6px; margin-bottom:10px; }
+.table { width:100%; border-collapse:collapse; }
+.table th, .table td { padding:8px; border-bottom:1px solid #eee; text-align:left; }
